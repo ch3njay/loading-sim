@@ -1,0 +1,120 @@
+/* ---------- 基礎 ---------- */
+:root {
+  --ui: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+  --mono: 'Cascadia Mono', Consolas, 'Lucida Console', 'Microsoft JhengHei', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--ui); background: #000; color: #fff; overflow: hidden; }
+[hidden] { display: none !important; }
+
+/* ---------- 播放區 ---------- */
+#stage { position: fixed; inset: 0; background: #000; }
+.scene { position: absolute; inset: 0; overflow: hidden; user-select: none; }
+body.playing.idle, body.playing.idle * { cursor: none !important; }
+
+/* 快捷鍵說明（按?才出現） */
+#help {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  padding: 14px 18px; border-radius: 12px;
+  background: rgba(14, 18, 26, 0.92); color: #dfe6f1;
+  font: 13px/1.9 var(--ui); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+#help kbd { display: inline-block; min-width: 26px; padding: 0 6px; margin-right: 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); font: 12px/20px var(--mono); text-align: center; }
+
+/* Windows轉圈點（5顆點），更新、準備、啟動畫面共用 */
+.wspin { position: relative; width: 56px; height: 56px; margin: 0 auto; }
+.wspin i { position: absolute; inset: 0; opacity: 0; transform: rotate(225deg); animation: wspin 5.5s infinite; }
+.wspin i::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.wspin i:nth-child(2) { animation-delay: 0.24s; }
+.wspin i:nth-child(3) { animation-delay: 0.48s; }
+.wspin i:nth-child(4) { animation-delay: 0.72s; }
+.wspin i:nth-child(5) { animation-delay: 0.96s; }
+@keyframes wspin {
+  0% { transform: rotate(225deg); opacity: 1; animation-timing-function: ease-out; }
+  7% { transform: rotate(345deg); animation-timing-function: linear; }
+  30% { transform: rotate(455deg); animation-timing-function: ease-in-out; }
+  39% { transform: rotate(690deg); animation-timing-function: linear; }
+  70% { transform: rotate(815deg); opacity: 1; animation-timing-function: ease-out; }
+  75% { transform: rotate(945deg); animation-timing-function: ease-out; }
+  76% { transform: rotate(945deg); opacity: 0; }
+  100% { transform: rotate(945deg); opacity: 0; }
+}
+
+/* ---------- 啟動頁 ---------- */
+#launcher {
+  --bg: #0b0f17; --text: #e6ebf2; --muted: #8b95a7; --line: rgba(255, 255, 255, 0.1);
+  --accent: #9ec0ff; --glass: rgba(255, 255, 255, 0.055);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: fixed; inset: 0; overflow-y: auto; background: var(--bg); color: var(--text);
+}
+/* 背景光斑：讓玻璃卡有東西可以透 */
+.lx-bg { position: fixed; inset: 0; pointer-events: none; }
+.lx-bg i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; }
+.lx-bg i:nth-child(1) { width: 46vw; height: 46vw; left: -8vw; top: -12vw; background: #1d3a63; }
+.lx-bg i:nth-child(2) { width: 38vw; height: 38vw; right: -6vw; top: 18vh; background: #2c2453; }
+.lx-bg i:nth-child(3) { width: 40vw; height: 40vw; left: 30vw; bottom: -18vw; background: #0f3b3a; }
+
+.lx-wrap { position: relative; max-width: 1480px; margin: 0 auto; padding: 44px 40px 60px; }
+.lx-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+.lx-head h1 { margin: 0 0 6px; font-size: 30px; font-weight: 600; }
+.lx-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.glass {
+  position: relative; isolation: isolate;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* 左上亮邊，往右下淡出 */
+.glass::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.02) 70%, rgba(255, 255, 255, 0.1));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+.lx-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 18px; border-radius: 16px; font-size: 13px; color: var(--muted); }
+.lx-ctl label { display: flex; align-items: center; gap: 8px; }
+.lx-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, 0.28); }
+.lx-seg button { border: 0; padding: 5px 14px; border-radius: 999px; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.lx-seg button.on { background: rgba(158, 192, 255, 0.18); color: var(--text); }
+.lx-ctl select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #141a25; color: var(--text); font: inherit; }
+.lx-ctl input { accent-color: var(--accent); }
+
+.lx-sec { margin-top: 30px; }
+.lx-sec h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-size: 16px; font-weight: 600; }
+.lx-sec h2 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.lx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+.lx-card {
+  display: block; width: 100%; padding: 10px 10px 14px; border: 0; border-radius: 16px;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  transition: transform 0.35s var(--ease), background 0.2s;
+}
+.lx-card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.085); }
+.lx-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lx-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; }
+.lx-tv { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; transform: scale(var(--s, 0.2)); pointer-events: none; }
+.lx-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 12px 4px 4px; }
+.lx-meta b { font-size: 15px; font-weight: 600; }
+.lx-meta code { color: var(--muted); font: 12px var(--mono); }
+.lx-card p { margin: 0 4px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.lx-keys { margin-top: 40px; color: var(--muted); font-size: 13px; line-height: 2; }
+.lx-keys kbd { display: inline-block; min-width: 24px; padding: 0 6px; margin: 0 4px 0 14px; border: 1px solid var(--line); border-radius: 5px; font: 12px/20px var(--mono); text-align: center; color: var(--text); }
+.lx-keys kbd:first-child { margin-left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-card { transition: none; }
+  .lx-card:hover { transform: none; }
+}
+
+/* ---------- 終端機場景共用（Windows Terminal配色） ---------- */
+.sh { background: #0c0c0c; color: #cccccc; font: 16px/1.32 var(--mono); }
+.sh-log { position: absolute; left: 12px; right: 12px; top: 8px; bottom: 8px; overflow: hidden; white-space: pre-wrap; word-break: break-all; }
+.sh .c-y { color: #f9f1a5; } .sh .c-g { color: #16c60c; } .sh .c-r { color: #e74856; } .sh .c-c { color: #61d6d6; }
+.sh .c-m { color: #b4009e; } .sh .c-b { color: #3b78ff; } .sh .c-d { color: #767676; } .sh .c-w { color: #f2f2f2; }
+.sh .c-p { color: #f92672; } .sh .c-k { color: #3a3a3a; } .sh .c-l { color: #729c1f; }
+.sh .cur { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: #cccccc; animation: sh-blink 1.06s steps(1) infinite; }
+@keyframes sh-blink { 50% { opacity: 0; } }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <div id="launcher" hidden></div>
+  <div id="stage" hidden></div>
+  <div id="help" hidden></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/fakedata.js"></script>
+  <!-- 場景：一個檔案一個，載入順序就是啟動頁與N/P切換的順序 -->
+  <script src="js/scenes/winupdate.js"></script>
+  <script src="js/scenes/winprep.js"></script>
+  <script src="js/scenes/bios.js"></script>
+  <script src="js/scenes/chkdsk.js"></script>
+  <script src="js/scenes/linuxboot.js"></script>
+  <script src="js/scenes/bsod.js"></script>
+  <script src="js/scenes/gpo.js"></script>
+  <script src="js/scenes/sfc.js"></script>
+  <script src="js/scenes/npm.js"></script>
+  <script src="js/scenes/pip.js"></script>
+  <script src="js/scenes/docker.js"></script>
+  <script src="js/scenes/ide.js"></script>
+  <script src="js/scenes/dbmigrate.js"></script>
+  <script src="js/scenes/train.js"></script>
+  <script src="js/scenes/git.js"></script>
+  <script src="js/scenes/terraform.js"></script>
+  <script src="js/scenes/dashboard.js"></script>
+  <script src="js/scenes/erp.js"></script>
+  <script src="js/scenes/bi.js"></script>
+  <script src="js/scenes/sso.js"></script>
+  <script src="js/scenes/mail.js"></script>
+  <script src="js/scenes/cicd.js"></script>
+  <script src="js/scenes/filecopy.js"></script>
+  <script src="js/scenes/installer.js"></script>
+  <script src="js/scenes/antivirus.js"></script>
+  <script src="js/scenes/office.js"></script>
+  <script src="js/scenes/render.js"></script>
+  <script src="js/scenes/cleanmgr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
